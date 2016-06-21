@@ -15,30 +15,29 @@ solution 	.csv (22.26 kb)
 
 manual_data/ 目录包含了所有手动标记的图片和轮廓，使用manual_data/和sunny-brook data set数据集来训练CNN网络
 
-### B. Train CNNs to predict the contours of the LV   
+### B. 训练 CNN 来预测 LV的容积/体积 Train CNNs to predict the contours of the LV   
 
-##### Part A
+##### Part A 
 
-1. run >> bash CNN_A/run_train.sh  
-	a) it preprocesses the image data for the CNN net to train.  
-	b) it trains many version of the CNN models with different parameters. To save time, you can simply just run versions 3 and 6 and get a slightly worse result but 1/4 of the total amount of time. For each version of CNN, it takes about 3 hours to train on a GPU GTX 970, and 20 second to predict for each case.  
-	c) it loads the trained CNN models and predicts the contours for all cases.  
-	d) it extracts the sex-age inforamtion for later use to build sex-age based default model.   
-If there are additional cases that you need to make predictions, just run the run_test.sh script:  
-2. run >> bash CNN_A/run_test.sh  
-	a) predicts the contours for test cases.   
-	b) extracts the sex-age inforamtion for test cases.  
+1. 执行  bash CNN_A/run_train.sh  
+	a) 首先对要拿来训练的图片数据进行预处理 
+	b) 这部分代码里包含了很多版本的CNN 模型，每个版本中设置的参数不同而已。节省时间起见，你可以只选择3和6，效果差一些，但节省大约1/4的训练时间。使用GPU GTX 970,训练每个版本耗时3小时，单个案例预测耗时20s
+	c) 然后加载训练好的 CNN 模型来预测所有案例的轮廓
+	d) 抽取性别-年龄信息供后续过程中构建基于性别-年龄的默认模型。
+如果你要对其他额外的案例进行预测，只需要执行run_test.sh脚本即可
+2. 执行 bash CNN_A/run_test.sh  
+	a) 预测测试用例中的轮廓
+	b) 提取测试用例中的性别-年龄信息
 
 ##### Part B 
 
-run >>python train.py  
-it runs similar steps for CNN_B
+执行 python train.py  
+CNN_B与CNN_A步骤类似
 
-### C. Calculate the volumes
-Combine (average) all the processed results that contains the area of the contours, calculate the volumes for each case, and fit simple models based on the train dataset to correct systematic errors, and predict for the unknowns.   
-
-run >> ./train_pred.py   
-It uses case 1-700 to fit the following simple models, and generates the final submission file.  
+### C. 计算容量/体积 Calculate the volumes
+综合所有已经处理得到的包含轮廓区域的结果，计算每个用例的容量/体积，使用训练数据集得到的simple models简易模型来校正系统误差，预测未知的容量/体积   
+执行 ./train_pred.py   
+其中使用1-700的测试用例得到下列模型，并生成最终要提交的文件.  
 	a) sex-age model  
 	b) largest-slice model  
 	c) 4-channel model   
@@ -47,10 +46,10 @@ It uses case 1-700 to fit the following simple models, and generates the final s
 	d) CNN_A method2  
 	f) average model to combine all the previous models
 
-### D. Results
-The full model gives a score on the train+validation set 0.00936, and test score 0.009485.
+### D. 结论 
+整个模型在train+validation 数据集上的分数是0.00936 test数据集上是0.009485
+简便起见，你可以只允许CNN_A 中的 3和6 版本，train+validation 数据集上的分数是0.00970  test数据集上是0.00986
 
-For simplicity, you can just run versions 3 and 6 from CNN_A, which gives train+valid score 0.00970 and test score 0.00986.
 
 #### About hardware we used:  
 * CNN_A: [NVIDIA GeForce GTX 970](http://maxwell.nvidia.com/gtx-970)
