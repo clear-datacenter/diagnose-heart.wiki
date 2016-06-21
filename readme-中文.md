@@ -1,9 +1,19 @@
 This is the code that generates the 1st place solution to the second Annual Data science bowl competition. https://www.kaggle.com/c/second-annual-data-science-bowl
 
 #### A. Download and prepare data  
-Change the directories in SETTINGS.py to your settings, and download the sunny-brook data set, the train, valid, and test data set. Append the rows from validate.csv to train.csv and rename it as train_valid.csv
+根据自己的目录调整 **SETTINGS.py** 文件中目录配置项，从[Sunnybrook Cardiac Data](http://www.cardiacatlas.org/studies/sunnybrook-cardiac-data/) 中下载sunny-brook data set数据集(包括SCD_PatientData、SCD_CAPModels.zip (2.4 MB)、SCD_ManualContours.zip (1.4MB)和SCD_DeidentifiedImages.zip (2.6 GB))，从[Second Annual Data Science Bowl -Get the Data](https://www.kaggle.com/c/second-annual-data-science-bowl/data) 中下载如下数据：
+validate 	.csv (2.77 kb)
+.zip (5.16 gb)
+train 	.zip (12.71 gb)
+train.csv 	.zip (3.05 kb)
+sample_submission_validate.csv 	.zip (3.12 kb)
+test 	.zip (11.84 gb)
+sample_submission_test 	.csv (1.02 mb)
+solution 	.csv (22.26 kb)
 
-The directory manual_data/ includes all the hand labeled images and the contours, they are combined with the sunnybrook data to train the CNN networks.
+将validate.csv 中的数据添加到 train.csv 文件的末尾，并将train.csv重命名为train_valid.csv
+
+manual_data/ 目录包含了所有手动标记的图片和轮廓，使用manual_data/和sunny-brook data set数据集来训练CNN网络
 
 ### B. Train CNNs to predict the contours of the LV   
 
